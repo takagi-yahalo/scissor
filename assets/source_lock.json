@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at_utc": "2026-11-12",
+  "skill_contract_version": "5.2",
+  "contract_notes": [
+    "Official implementation commits remain unchanged from v5.",
+    "The grid audit uses an explicit official_rerun wrapper and separates unconstrained and cutoff-eligible best candidates.",
+    "Discovery LODO is conditional in v5.2; deconvolution LODO is a separate stage.",
+    "The bundled BayesPrism count.matrix adapter accepts raw counts only; GEP/linear mode is not implemented.",
+    "Custom donor-grouped CV is a labelled supplement, not official Scissor CV."
+  ],
+  "scissors": {
+    "repository": "https://github.com/jr-leary7/SCISSORS",
+    "audited_commit": "79001b24001bba4fb9f45a8795707805468ebb5a",
+    "description_version": "1.2.0",
+    "license": "MIT",
+    "paper_doi": "10.1093/bioinformatics/btad449",
+    "paper_pmid": "37498558",
+    "source_hashes_sha256": {
+      "DESCRIPTION": "9a48c4dd1f059e9be7be2f44337bbd067511a27c8091d4f086506bb4e32b5daa",
+      "R/PrepareData.R": "cbc78982e391a3e12542b73961edff7b429adc187b7dab5b34858aa4bbc2ae3b",
+      "R/ComputeSilhouetteScores.R": "fbe467ad5ad2b26814866a1e45e3f3522a34babb89d94a482fb56de168eda150",
+      "R/ReclusterCells.R": "ba103fe64eb4d8a113b83ae8aa584097ff8c74a547fe3bcadcd3250af7b88002",
+      "R/IntegrateSubclusters.R": "5379ab9a87e910184c86cdf4d88d823a0e30d734d083ed9dbd4f397ec1761277",
+      "R/FindSpecificMarkers.R": "b7d09dc59bad0fe9a00a2a6903c3249bcee871eca0b767ac2020ab2f1bba5b05"
+    }
+  },
+  "scissor": {
+    "repository": "https://github.com/sunduanchen/Scissor",
+    "audited_commit": "311560a1f160f665917e7da0fcf289914ee99773",
+    "description_version": "2.0.0",
+    "license_metadata": "GPL (>= 2)",
+    "license_file": "GPL-3.0",
+    "paper_doi": "10.1038/s41587-021-01091-3",
+    "paper_pmid": "34764492",
+    "source_hashes_sha256": {
+      "DESCRIPTION": "f40751f758b52d8a5aa5130d77ddeb2d2de0bd2f265a03ec2fef76bbde0009da",
+      "R/Scissor.R": "cc52a3942c469eacd2367163102c15a6a271294d4d75151c71206f406b301730",
+      "R/Seurat_preprocessing.R": "8a9d82a562758dd12039521b0a36b7caa87d30f583dbd9cc1ff69f68fa9e86f1",
+      "R/reliability.test.R": "6959162f78ca881a3ef98458da7efcc088d9071714a053276a58e0c207198d95",
+      "R/evaluate.cell.R": "2cb8945c4bdd502e7b936dca348c05dc76a9ccda6304e4171c559845d772cdf5",
+      "R/test_lm.R": "5d453921b030c531955b33ca3bd17ff73890e9c63b5226f9a099ebed91aa9855",
+      "R/test_logit.R": "6da75bc7bcde5b31853b4d51bca7a5d80eda2f13dcd374b9dcd10ce755ffa431",
+      "R/test_cox.R": "868e29e2ac55c7f4e7a00195cf835b38bea06c9e8c6239ccd202938e370ccf49"
+    }
+  },
+  "bayesprism": {
+    "repository": "https://github.com/Danko-Lab/BayesPrism",
+    "audited_commit": "19052052a6f30833b27e2148294459b0ba2f923e",
+    "description_version": "2.2.3",
+    "license": "GPL-2 | GPL-3",
+    "paper_doi": "10.1038/s43018-022-00356-3",
+    "paper_pmid": "35469013",
+    "source_hashes_sha256": {
+      "BayesPrism/DESCRIPTION": "18ad69b74c48278c3a8258f7a5a93593e613307759524e4fe31d273546241bfc",
+      "BayesPrism/R/new_prism.R": "047c710ca697418933a362b9e5a165ef2ede90bc688ec8209994d6c0cc5c1d0e",
+      "BayesPrism/R/process_input.R": "9cd0b0bb82939403de06083836111eaf31c0886f48288cf39a448351ea884977",
+      "BayesPrism/R/extract_result.R": "865bb95660f3db43a48aedf840fb655e3de3b861f998ead9d9717b636f829bd2"
+    }
+  },
+  "cibersortx": {
+    "execution": "external_service",
+    "pin_by": [
+      "submission timestamp",
+      "job identifier if available",
+      "raw input hashes",
+      "raw output hashes",
+      "signature definition hash",
+      "relative or absolute mode",
+      "batch-correction and quantile-normalization settings",
+      "permutation or significance settings"
+    ]
+  }
+}

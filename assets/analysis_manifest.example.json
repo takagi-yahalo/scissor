@@ -1,0 +1,264 @@
+{
+  "schema_version": "3.0",
+  "analysis_id": "replace-with-study-id",
+  "output_dir": "runs/replace-with-study-id",
+  "seed": 312,
+  "source_lock": {
+    "require_exact_commits": true,
+    "scissors": "79001b24001bba4fb9f45a8795707805468ebb5a",
+    "scissor": "311560a1f160f665917e7da0fcf289914ee99773",
+    "bayesprism": "19052052a6f30833b27e2148294459b0ba2f923e",
+    "cibersortx_job_id": null
+  },
+  "runtime": {
+    "rscript": "Rscript",
+    "n_cores": 4
+  },
+  "project": {
+    "organism": "replace_with_species",
+    "tissue_or_compartment": "replace_with_tissue",
+    "assay": "scRNA-seq_or_snRNA-seq"
+  },
+  "workflow": {
+    "run_scissors": true,
+    "run_discovery_lodo": false,
+    "run_scissor": true,
+    "scissor_reference_mode": "source_object",
+    "run_integration": true,
+    "run_deconvolution": false,
+    "run_lodo_benchmark": false,
+    "run_deconvolution_lodo": false,
+    "run_external_validation": false
+  },
+  "inputs": {
+    "single_cell_rds": "data/single_cell.rds"
+  },
+  "tables": {
+    "delimiter": "auto",
+    "bulk_orientation": "genes_by_samples",
+    "scissor_bulk": "data/scissor_training_bulk.csv",
+    "scissor_phenotype": "data/scissor_training_phenotype.csv",
+    "external_bulk": "data/external_validation_bulk.csv",
+    "external_phenotype": "data/external_validation_phenotype.csv",
+    "sample_id_column": "sample_id",
+    "donor_id_column": "donor_id",
+    "bulk_expression_scale": "log_expression",
+    "bulk_normalization_method": "provided_log_expression",
+    "bulk_platform": "bulk_rna_seq",
+    "tissue_compartment": "replace_with_tissue",
+    "allow_raw_bulk_counts": false
+  },
+  "split": {
+    "validation_design": "independent_donors"
+  },
+  "cells": {
+    "reference_scope": "discovery_only",
+    "assay": "RNA",
+    "expression_layer": "data",
+    "broad_cluster_column": "broad_cluster",
+    "cell_type_column": "cell_type",
+    "donor_id_column": "donor_id",
+    "condition_column": "condition",
+    "discovery_donor_ids": [
+      "replace_with_discovery_donor"
+    ],
+    "discovery_cell_ids_path": null,
+    "scope_rationale": null,
+    "pca_reduction": "pca",
+    "graph_name": "RNA_snn"
+  },
+  "leakage": {
+    "preprocessing_fit_on": "discovery",
+    "scissors_data_scope": "discovery_outcome_blind",
+    "scissor_hyperparameter_scope": "discovery",
+    "deconvolution_signature_source": "discovery",
+    "validation_outcomes_used_in_discovery": false,
+    "frozen_before_validation": true
+  },
+  "outcome": {
+    "family": "cox",
+    "variable": null,
+    "time": "time",
+    "status": "status",
+    "positive_value": null
+  },
+  "scissors": {
+    "candidate_clusters": "auto",
+    "merge_clusters": false,
+    "cutoff_score": 0.25,
+    "k_vals": [
+      10,
+      25,
+      50
+    ],
+    "resolution_vals": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "n_hvg": 4000,
+    "n_pc": "auto",
+    "random_seed": 312,
+    "use_parallel": false,
+    "grid_audit_enabled": true,
+    "grid_audit_mode": "official_rerun",
+    "stability": {
+      "enabled": true,
+      "seeds": [
+        412,
+        512
+      ],
+      "parameter_variants": [
+        {
+          "name": "coarse",
+          "k_vals": [
+            10,
+            25
+          ],
+          "resolution_vals": [
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "name": "fine",
+          "k_vals": [
+            25,
+            50
+          ],
+          "resolution_vals": [
+            0.3,
+            0.5
+          ]
+        }
+      ],
+      "min_median_pairwise_ari": 0.6,
+      "min_state_jaccard": 0.5,
+      "min_fraction_states_passing_jaccard": 0.8,
+      "min_run_fraction_states_passing_jaccard": 0.8
+    },
+    "signature_rule": {
+      "marker_fdr_max": 0.05,
+      "marker_log2fc_min": 0.25,
+      "min_donors_supporting": 0,
+      "min_cells_per_donor_arm": 3,
+      "require_donor_support": false
+    },
+    "discovery_lodo": {
+      "enabled": false,
+      "lodo_mode": "conditional",
+      "min_folds_with_state": 2,
+      "min_median_signature_jaccard": 0.5,
+      "min_effective_markers_per_state": 2,
+      "min_assignment_score": 0,
+      "min_top2_margin": 0.05
+    }
+  },
+  "scissor": {
+    "alpha": null,
+    "cutoff": 0.2,
+    "network_alignment": "barcode_strict",
+    "donor_id_column": "donor_id",
+    "cv_policy": "require_unique_donors",
+    "representative_sample_path": null,
+    "custom_grouped_cv_script": null,
+    "allow_exploratory_sample_cv": false,
+    "run_grouped_cv_audit": false,
+    "grouped_cv_folds": 3,
+    "run_reliability_test": true,
+    "reliability_permutations": 100,
+    "reliability_folds": 10,
+    "reliability_alpha": 0.05,
+    "run_evaluate_cell": false,
+    "evaluate_cell_fdr_cutoff": 0.05,
+    "evaluate_cell_bootstrap_n": 20,
+    "compatibility": {
+      "normalize_method": "LogNormalize",
+      "scale_factor": 10000,
+      "hvg_selection_method": "vst",
+      "n_hvg": 3000,
+      "pca_npcs": "auto",
+      "neighbor_dims": "auto"
+    }
+  },
+  "integration": {
+    "enabled": true,
+    "allow_scissor_subset": false,
+    "min_cells_per_donor_state": 5,
+    "donor_test": {
+      "enabled": true,
+      "outcome_family": "binomial",
+      "outcome_variable": "condition",
+      "positive_value": "case",
+      "time": null,
+      "status": null,
+      "min_donors_per_group": 3,
+      "permutations": 5000,
+      "fdr_alpha": 0.05
+    }
+  },
+  "deconvolution": {
+    "method": "bayesprism",
+    "output_mode": "posterior_fraction",
+    "fraction_level": "state_first",
+    "signature_frozen": true,
+    "species": "hs",
+    "cleanup_genes": true,
+    "gene_groups_to_remove": [
+      "other_Rb",
+      "chrM",
+      "chrX",
+      "chrY",
+      "Rb",
+      "Mrp",
+      "act",
+      "hb",
+      "MALAT1"
+    ],
+    "min_cells_per_state": 20,
+    "underrepresented_state_action": "fail",
+    "malignant_key": null,
+    "signature_definition_path": null,
+    "signature_matrix_path": null,
+    "reference_scale": "raw_counts",
+    "mixture_scale": "raw_counts",
+    "allow_linear_input": false,
+    "outlier_cut": 0.01,
+    "outlier_fraction": 0.1,
+    "gibbs_seed": 123,
+    "chain_length": 1000,
+    "burn_in": 500,
+    "thinning": 2,
+    "n_cores": 4,
+    "lodo": {
+      "enabled": false,
+      "mixtures_per_donor": 3,
+      "mixture_cells": 200,
+      "dirichlet_alpha": 1.0,
+      "min_median_pearson": 0.8,
+      "max_median_rmse": 0.1,
+      "min_donor_included_fraction": 0.8,
+      "min_state_evaluated_fraction": 0.8,
+      "simulation_chain_length": 300,
+      "simulation_burn_in": 100,
+      "simulation_thinning": 2
+    },
+    "cibersortx": {
+      "discovery_input": null,
+      "external_input": null
+    }
+  },
+  "validation": {
+    "analysis_unit": "donor",
+    "transform": "none",
+    "pseudocount": 1e-08,
+    "covariates": [],
+    "min_model_success_fraction": 0.8,
+    "fdr_alpha": 0.05
+  },
+  "figures": {
+    "plan_path": null,
+    "render_review_required": true
+  }
+}

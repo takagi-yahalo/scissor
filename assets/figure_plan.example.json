@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "style": {
+    "format": "pdf",
+    "vector": true,
+    "dpi": 300,
+    "base_font_pt": 8,
+    "color_palette": "colorblind_safe"
+  },
+  "figures": [
+    {
+      "id": "fig1_design",
+      "kind": "workflow",
+      "priority": "main",
+      "caption": "Study design, cohort roles, frozen decisions, and evidence tiers.",
+      "data_sources": ["analysis_manifest.json"],
+      "required": true
+    },
+    {
+      "id": "fig2_scissors",
+      "kind": "silhouette_and_stability",
+      "priority": "main",
+      "caption": "SCISSORS identified candidate fine states and prespecified stability checks.",
+      "data_sources": [
+        "stages/01_scissors/silhouette_cells.tsv",
+        "stages/01_scissors/silhouette_clusters.tsv",
+        "stages/01_scissors/stability_summary.csv"
+      ],
+      "required": true
+    },
+    {
+      "id": "fig3_state_scissor",
+      "kind": "embedding_and_donor_composition",
+      "priority": "main",
+      "caption": "Fine-state embeddings, Scissor labels, and donor representation.",
+      "data_sources": [
+        "stages/01_scissors/scissors_embeddings.tsv",
+        "stages/02_scissor/scissor_cell_labels.csv",
+        "stages/03_integration/state_scissor_counts.tsv",
+        "stages/03_integration/donor_state_summary.tsv"
+      ],
+      "required": true
+    },
+    {
+      "id": "fig4_lodo",
+      "kind": "lodo_calibration",
+      "priority": "main",
+      "caption": "Leave-one-donor-out simulated mixtures compare predicted and realized state fractions.",
+      "data_sources": [
+        "stages/04b_deconvolution_lodo/lodo_predictions.tsv",
+        "stages/04b_deconvolution_lodo/lodo_metrics.tsv"
+      ],
+      "required": false
+    },
+    {
+      "id": "fig5_validation",
+      "kind": "forest",
+      "priority": "main",
+      "caption": "External associations of the frozen state signature.",
+      "data_sources": ["stages/05_validation/validation_association.tsv"],
+      "required": false
+    }
+  ],
+  "tables": [
+    "table1_cohorts_and_overlap.tsv",
+    "table2_scissors_grid_and_stability.tsv",
+    "table3_scissor_parameters_and_reliability.tsv",
+    "table4_donor_level_state_association.tsv",
+    "table5_lodo_metrics.tsv",
+    "table6_external_validation.tsv"
+  ],
+  "verification": {
+    "require_source_hash": true,
+    "require_caption": true,
+    "require_n_or_analysis_unit": true,
+    "require_rendered_review": true
+  }
+}

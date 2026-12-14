@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCISSORS + Scissor Analysis"
+  short_description: "Source-audited SCISSORS, Scissor, deconvolution, validation, and figures"
+  default_prompt: "Use $scissors-scissor-analysis. Begin with claim and cohort audits, inspect the pinned public APIs, run the required R smoke tests, then execute only the justified SCISSORS/Scissor/deconvolution/validation stages. Join by exact barcode, use donor-level inference, freeze evidence before validation, and generate figures only from recorded result files."

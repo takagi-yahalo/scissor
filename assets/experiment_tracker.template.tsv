@@ -1,0 +1,9 @@
+run_id	milestone	purpose	system_or_variant	dataset_or_split	analysis_unit	primary_metric	priority	status	evidence_label	artifact	notes
+M0-001	M0	input/source audit	fixed source lock	discovery	donor	source/API pass	MUST	TODO	provenance	provenance/api_audit	TBD
+M1-001	M1	immutable reference	declared discovery scope	discovery	cell/donor	barcode audit	MUST	TODO	internal_fit	stages/00_reference	TBD
+M2-001	M2	SCISSORS baseline	declared k/res grid	discovery	cell	ARI/NMI/Jaccard	MUST	TODO	internal_robustness	stages/01_scissors	TBD
+M3-001	M3	official Scissor	declared family/alpha/cutoff	discovery	bulk sample	reliability and identity	MUST	TODO	internal_fit	stages/02_scissor	TBD
+M4-001	M4	donor integration	exact-barcode join	discovery	donor	selected-fraction effect/CI/FDR	MUST	TODO	donor_level_association	stages/03_integration	TBD
+M5-001	M5	Deconvolution LODO	frozen state labels	discovery donors	held-out donor	per-state RMSE/correlation	MUST	IF C2	internal_robustness	stages/04b_deconvolution_lodo	TBD
+M6-001	M6	external validation	frozen signature and model	independent cohort	donor/sample	association effect/CI/FDR	MUST	IF C2	external_bulk	stages/05_validation	TBD
+M7-001	M7	paper figures	recorded result files	all evidence	claim-specific	vector files + source hashes	MUST	TODO	claim ceiling	figures	TBD

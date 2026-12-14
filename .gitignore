@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# R / Seurat
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Generated analyses and private study data
+runs/
+outputs/
+figures/generated/
+data/private/
+*.rds
+*.h5ad
+*.h5
+
+# Local release and audit artifacts
+*.zip
+*.patch
+*.tmp
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

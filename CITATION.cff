@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Cite the original methods and this integration repository when appropriate."
+title: "SCISSORS + Scissor integrated analysis Skill"
+abstract: "An independent Codex Skill for leakage-aware SCISSORS fine-state discovery, official Scissor bulk-phenotype cell selection, donor-aware integration, optional deconvolution, LODO audits, external validation, and reproducible figures."
+type: software
+version: "5.2.0"
+date-released: "2026-12-14"
+license: "GPL-3.0-or-later"
+repository-code: "https://github.com/takagi-yahalo/scissor"
+authors:
+  - name: "takagi-yahalo"
+references:
+  - type: article
+    title: "Identifying phenotype-associated subpopulations by integrating bulk and single-cell sequencing data"
+    doi: "10.1038/s41587-021-01091-3"
+    year: 2022
+    journal: "Nature Biotechnology"
+  - type: article
+    title: "Sub-Cluster Identification through Semi-Supervised Optimization of Rare-Cell Silhouettes (SCISSORS) in single-cell RNA-sequencing"
+    doi: "10.1093/bioinformatics/btad449"
+    year: 2023
+    journal: "Bioinformatics"
+  - type: article
+    title: "Cell type and gene expression deconvolution with BayesPrism enables Bayesian integrative analysis across bulk and single-cell RNA sequencing in oncology"
+    doi: "10.1038/s43018-022-00356-3"
+    year: 2022
+    journal: "Nature Cancer"
